@@ -73,7 +73,7 @@ button.gold{background:#f5a300;color:#111}.spb{max-width:420px;margin:12px auto 
 </style></head><body><main>
 <h1>⚽ Soccer RNG</h1>
 <p class="sub">Roll for the world’s best players. The better they are, the harder they are to get.</p>
-<div class="bar"><div class="chip">Rolls: <b id="s-r">0</b></div><div class="chip">Collected: <b id="s-c">0</b>/300</div><div class="chip">Best: <b id="s-b">–</b></div><div class="chip">🪙 <b id="s-co">0</b></div><div class="chip">🍀 Spins: <b id="s-lk">0</b></div></div>
+<div class="bar"><div class="chip">Rolls: <b id="s-r">0</b></div><div class="chip">Collected: <b id="s-c">0</b></div><div class="chip">Best: <b id="s-b">–</b></div><div class="chip">🪙 <b id="s-co">0</b></div><div class="chip">🍀 Spins: <b id="s-lk">0</b></div></div>
 <div class="stage" id="stage"><div style="font-size:64px">❓</div><div class="pname">Ready to roll?</div></div>
 <div class="spb"><div class="bar2"><i id="sp-b"></i></div><div id="sp-t" class="mut"></div></div>
 <div class="btns"><button id="roll">ROLL</button><button class="alt" id="auto">Auto roll: off</button></div>
@@ -171,7 +171,7 @@ const ini=()=>{S.coins=S.coins||0;S.sp=S.sp||0;S.lk=S.lk||0;S.auto=S.auto||{};S.
 const save=()=>{try{localStorage.setItem("srng1",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 function pick(){let t=Math.random()*100,r=0;for(;r<6;r++){if(t<R[r][1])break;t-=R[r][1]}const pool=P.filter(p=>p.r==r);return pool[Math.random()*pool.length|0]}
-function stats(){$("s-co").textContent=fmt(S.coins);$("s-lk").textContent=S.lk;$("sp-b").style.width=S.sp+"%";$("sp-t").textContent="Lucky spin progress: "+S.sp+"/100 rolls";$("lucky").textContent="🍀 Lucky Spin ("+S.lk+")";$("lucky").disabled=S.lk<1||busy;$("buy").disabled=S.coins<1000;renderT();const o=Object.keys(S.own).map(Number);$("s-r").textContent=fmt(S.rolls);$("s-c").textContent=o.length;const b=Math.max(-1,...o.map(i=>P[i].r));$("s-b").textContent=b<0?"–":R[b][0]}
+function stats(){$("s-co").textContent=fmt(S.coins);$("s-lk").textContent=S.lk;$("sp-b").style.width=S.sp+"%";$("sp-t").textContent="Lucky spin progress: "+S.sp+"/100 rolls";$("lucky").textContent="🍀 Lucky Spin ("+S.lk+")";$("lucky").disabled=S.lk<1||busy;$("buy").disabled=S.coins<1000;renderT();const o=Object.keys(S.own).map(Number);$("s-r").textContent=fmt(S.rolls);$("s-c").textContent=o.length+"/"+P.length;const b=Math.max(-1,...o.map(i=>P[i].r));$("s-b").textContent=b<0?"–":R[b][0]}
 function grid(){$("grid").innerHTML=[...P].sort((a,b)=>b.r-a.r).map(p=>{const n=S.own[p.id];return `<div class="card${n?"":" lock"}${S.lu.includes(p.id)?" lu":""}" data-id="${p.id}" style="--c:${R[p.r][2]}">${av(p,!n)}<div>${n?p.n:"???"}</div><small>${R[p.r][0]}</small>${n?`<span class="cnt">x${n}</span>`:""}</div>`}).join("")}
 function show(p,isNew){const s=$("stage"),r=R[p.r];s.className="stage";s.style.setProperty("--c",r[2]);
 s.innerHTML=`${av(p)}<div class="pname">${p.n}</div><div><span class="badge ${r[0]}" style="--c:${r[2]}">${r[0]}</span></div><div>1 in ${fmt(odd(p))} rolls ${isNew?'<span class="new">· NEW!</span>':`· owned x${S.own[p.id]||1}`}${GN?` <span class="new">· auto-sold +${GN} 🪙</span>`:""}${EA?` <span class="new">· 🍀 Lucky spin earned!</span>`:""}</div>`}
