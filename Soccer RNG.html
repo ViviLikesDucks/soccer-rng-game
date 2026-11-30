@@ -239,7 +239,7 @@ let over=false;const end=()=>{if(over)return;over=true;c.className="";c.innerHTM
 c.onclick=end;setTimeout(end,rm?1500:(dv?6400:4400))}
 $("roll").onclick=()=>roll(0);$("lucky").onclick=()=>roll(1);
 $("auto").onclick=e=>{auto=!auto;e.target.textContent="Auto roll: "+(auto?"on":"off");e.target.classList.toggle("on",auto);if(auto)roll();else clearTimeout(tm)};
-$("reset").onclick=()=>{if(confirm("Reset all your players and rolls?")){S={own:{},rolls:0};ini();T=null;save();stats();grid();$("stage").style.setProperty("--c","#000");$("stage").innerHTML='<div style="font-size:64px">❓</div><div class="pname">Ready to roll?</div>'}};
+$("reset").onclick=()=>{if(confirm("Reset all your players and rolls?")){S={own:{},rolls:0};ini();T=null;document.querySelectorAll("#as input").forEach(i=>i.checked=false);$("sm").textContent="";save();stats();grid();$("stage").style.setProperty("--c","#000");$("stage").innerHTML='<div style="font-size:64px">❓</div><div class="pname">Ready to roll?</div>'}};
 let T=null,GN=0,EA=0;
 const VAL=[10,25,60,150,400,1000,3000],PW=[10,20,35,55,80,115,160],LN=["Noob","Easy","Medium","Hard","Pro"],RWD=[300,700,1500,3500,9000],RW=[[85,15,0,0,0,0,0],[40,40,20,0,0,0,0],[0,25,50,25,0,0,0],[0,0,20,50,30,0,0],[0,0,0,10,45,35,10]],RN=["Quarterfinals","Semifinals","Final"];
 const NA=["Red","Blue","Golden","Iron","Thunder","Shadow","Neon","Royal","Arctic","Solar"],NB=["Lions","Eagles","Titans","Wolves","Rockets","Kings","Dragons","Hawks","Sharks","Bulls"];
